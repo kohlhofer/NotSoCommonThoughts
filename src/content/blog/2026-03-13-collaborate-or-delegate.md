@@ -1,6 +1,6 @@
 ---
-title: "Collaborate or Delegate"
-description: "AI's rapid feedback loop is either energizing or exhausting. The difference is whether you're collaborating on one problem or being pulled apart by many."
+title: "AI Delegation vs. Collaboration: Which When"
+description: "AI delegation breaks the feedback loop; AI collaboration stays in it. A working framework for choosing the right mode with AI agents."
 date: 2026-03-13
 tags: ["Artificial Intelligence", "Reflections"]
 featured: false
@@ -16,7 +16,7 @@ I've [written about this before](/blog/2026-03-11-capture-at-human-speed)—the 
 
 But that same feedback loop becomes a superpower when it's focused. Five or six agents working different angles of the same problem, all returning results you can absorb because they're all about the one thing you're locked into. You don't context-switch. You stay in the zone. The speed that was exhausting across many topics becomes energizing within one.
 
-This is the difference between **collaboration** and **delegation**.
+This is the difference between AI collaboration and AI delegation.
 
 ## Collaboration Means Staying in the Loop
 
