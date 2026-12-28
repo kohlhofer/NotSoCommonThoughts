@@ -1,0 +1,136 @@
+---
+// A 3D model the reader can turn, with print files underneath. The model,
+// poster and downloads share one basename: /models/<set>/<id>.{glb,3mf,stl}
+// and /images/<set>/<id>.webp. scripts/bake-models.mjs prepares the .glb and
+// the set's studio.hdr light. Without JavaScript or WebGL the poster stands in.
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  set: string;
+  id: string;
+  name: string;
+  alt: string;
+  // One line under the model: size, filament, supports.
+  specs: string;
+}
+
+const { set, id, name, alt, specs } = Astro.props;
+
+const downloads = [
+  { ext: '3mf', label: '3MF, in color' },
+  { ext: 'stl', label: 'STL, one solid' },
+].map(({ ext, label }) => {
+  const href = `/models/${set}/${id}.${ext}`;
+  const kb = Math.round(statSync(join(process.cwd(), 'public', href)).size / 1000);
+  return { href, label, kb };
+});
+---
+
+<figure class="not-prose model-figure">
+  <model-viewer
+    src={`/models/${set}/${id}.glb`}
+    alt={alt}
+    camera-controls
+    disable-zoom
+    disable-pan
+    auto-rotate
+    auto-rotate-delay="1500"
+    rotation-per-second="14deg"
+    interaction-prompt="none"
+    camera-orbit="-35deg 65deg 108%"
+    min-camera-orbit="auto auto 50%"
+    environment-image={`/models/${set}/studio.hdr`}
+    tone-mapping="neutral"
+    exposure="0.6"
+    shadow-intensity="0.8"
+    shadow-softness="0.6"
+    touch-action="pan-y"
+    loading="lazy"
+  >
+    <img slot="poster" src={`/images/${set}/${id}.webp`} alt={alt} width="1344" height="1008" loading="lazy" />
+    <div slot="progress-bar"></div>
+  </model-viewer>
+  <figcaption>
+    <span>{specs}</span>
+    <span class="model-downloads">
+      {downloads.map(({ href, label, kb }) => (
+        <a href={href} download aria-label={`Download ${name} as ${label}, ${kb} KB`}>{label} ({kb} KB)</a>
+      ))}
+    </span>
+  </figcaption>
+</figure>
+
+<script>
+  // The viewer is about 1 MB of script, so it loads only once a model is near
+  // the viewport. Turning by itself is off for readers who asked for less motion.
+  const viewers = document.querySelectorAll('model-viewer');
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    viewers.forEach((viewer) => viewer.removeAttribute('auto-rotate'));
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    import('@google/model-viewer');
+  }, { rootMargin: '600px' });
+  viewers.forEach((viewer) => observer.observe(viewer));
+</script>
+
+<style>
+  .model-figure {
+    margin: 1.75em 0 2.5em;
+  }
+
+  model-viewer {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--surface);
+    --poster-color: transparent;
+    cursor: grab;
+  }
+
+  model-viewer:active {
+    cursor: grabbing;
+  }
+
+  model-viewer img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.75em;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+
+  .model-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .model-downloads a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  .model-downloads a:hover {
+    text-decoration-thickness: 2px;
+  }
+</style>

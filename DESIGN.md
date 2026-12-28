@@ -504,6 +504,9 @@ Powered by `@tailwindcss/typography`'s `prose`, overridden in `global.css`:
   frame and plays silently on loop; it is a moving illustration, never something to listen to.
 - `prose figure` → no margin of its own beyond the figure's; `figcaption` is `text-sm`, muted,
   centred under the media, for a caption that adds something the picture cannot say by itself.
+- `ModelViewer` → a 3D model the reader can turn, on a flat `--surface` tile, 4:3, `rounded-lg`. The
+  model stands on a soft ground shadow, which belongs to the picture; the tile itself has none. Specs sit under it on the left in muted `text-sm`, terracotta download links on the right.
+  It turns slowly by itself unless the reader prefers reduced motion, and never captures scrolling.
 
 ### Footer
 
@@ -537,6 +540,6 @@ A slim dismissible bar at the bottom of every page: an "Apps I make" label, thre
 - Don't bring back a serif. Inter covers prose, headings, and metadata alike.
 - Don't make the chrome permanently dark. Sidebar and footer follow the active theme now. The apps strip is the sole deliberate exception — its inversion *is* its design; don't make it theme-follow.
 - Don't bold prose headings past 600, and don't bold body text. Weight 700 is the wordmark only.
-- Don't use shadows or gradients. Elevation is hairline dividers and position.
+- Don't use shadows or gradients. Elevation is hairline dividers and position. The one exception is the ground shadow under a 3D model, inside its viewer.
 - Don't replace the strikethrough wordmark with a "cleaned up" version. The strikethrough *is* the brand.
 - Don't introduce card-based layouts for posts. The list is typographic — a date, a title, a description, a divider. No tiles.
