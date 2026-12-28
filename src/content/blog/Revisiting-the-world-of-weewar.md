@@ -41,4 +41,6 @@ You can [play with the generator yourself](https://kohlhofer.com/hex-map/) — e
 
 *For fellow Weewar veterans who might stumble across this — thank you for being part of that journey. The game is gone, but the maps it taught me are still in everything I build.*
 
+That appetite turned into a game: Nuke O'Clock, a free browser strategy game where a thermonuclear war in 1983 lasts five minutes. Not Weewar reborn — a polar radar screen instead of hex grids — but the revisit itself. It runs in a browser tab, with no download and no account. The full story is at Field Bureau + Werkstatt: [Nuke O'Clock Is Here](https://fieldbw.com/blog/nuke-oclock-free-browser-nuclear-war-game/).
+
 *Updated 28 October 2026: added a section on what the generator does, and linked the code.*
