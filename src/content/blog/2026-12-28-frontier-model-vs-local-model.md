@@ -7,6 +7,13 @@ tags: ["Projects", "Code", "Artificial Intelligence"]
 image: /images/frontier-model-vs-local-model/side-by-side.jpg
 ---
 
+<figure class="not-prose">
+  <img src="/images/frontier-model-vs-local-model/side-by-side.jpg"
+       alt="Two screenshots side by side: on the left a ship on a plain road between flat towers, on the right a wet neon-lit road through a detailed city"
+       width="1600" height="750" style="width:100%;height:auto;border-radius:8px">
+  <figcaption style="margin-top:0.75em;text-align:center;font-size:0.875rem;color:var(--fg-muted)">Local models on the left, a frontier model on the right.</figcaption>
+</figure>
+
 This is the best of the frontier models at the beginning of 2027 next to the state of the art in local models, the kind you can run yourself. I had the same thing built twice: an endless drive through a neon city that generates itself, with the car on autopilot. They are not games, and I am not sure what to call them. One came from a frontier model. The other came from models that run on the Mac Studio in my house.
 
 I pushed both hard, through countless rounds of iteration and refinement. What you see here is the ceiling I reached with each.
