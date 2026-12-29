@@ -36,8 +36,12 @@ export default defineConfig({
     sitemap({
       // Single-segment root URLs are the legacy category redirects
       // (src/pages/[legacy].astro) and the 404 page; neither belongs in the
-      // sitemap. Real pages live at /, /blog/… and /category/….
-      filter: (page) => !/^https:\/\/notsocommonthoughts\.com\/[^/]+\/?$/.test(page),
+      // sitemap. Real pages live at /, /blog/… and /category/…. A post that
+      // moved leaves a redirect page behind (src/pages/blog/weewar-toys.astro),
+      // which stays out too.
+      filter: (page) =>
+        !/^https:\/\/notsocommonthoughts\.com\/[^/]+\/?$/.test(page) &&
+        !/\/blog\/weewar-toys\/?$/.test(page),
     }),
     vercel(),
     robots(),

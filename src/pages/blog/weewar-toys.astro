@@ -1,0 +1,21 @@
+---
+// This post moved to a new address. GitHub Pages has no server-side redirects,
+// so this is the same meta-refresh page as src/pages/[legacy].astro, which
+// search engines treat as permanent.
+const target = '/blog/five-toy-vehicles-to-3d-print/';
+const absolute = new URL(target, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to {target}</title>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={absolute} />
+  </head>
+  <body>
+    <a href={target}>This page has moved to {absolute}</a>
+  </body>
+</html>
