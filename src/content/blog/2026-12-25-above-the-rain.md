@@ -29,3 +29,5 @@ The city, the traffic and the music are all generated as you go, so every flight
 I had Claude build it in the days before Christmas. The [code](https://github.com/kohlhofer/blade) is on GitHub under the MIT licence, and somewhere in it is the word that hands you the controls.
 
 [Fly it](https://kohlhofer.com/blade), with headphones.
+
+*Update, 28 December: I had local models build the same drive on my Mac Studio. [Frontier Models vs Local Models at the Start of 2027](/blog/frontier-model-vs-local-model) compares the best frontier models at the beginning of 2027 with the state of the art in local models, with screenshots of both.*
