@@ -52,3 +52,5 @@ The journey from “vibe coding” to a full product was fast, hands-on, and dee
 Whether you're a founder, a student, or just someone with too many thoughts to hold in one place—give [MapsAll.com](https://mapsall.com) a try. I'd love to hear how you're using it and what maps you're making.
 
 I'm excited to continue developing MapsAll.
+
+*Update, 30 December 2026: MapsAll no longer has an AI of its own. Agents now connect to it and draw on the map with you. [Agents That Draw](/blog/agents-that-draw) is the story since.*
