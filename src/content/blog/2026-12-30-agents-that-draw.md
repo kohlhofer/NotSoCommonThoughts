@@ -41,4 +41,4 @@ You start with a customer and what they need, and put everything that need depen
 
 ![A Wardley map of a bakery: signature recipes on the left to build, payments and flour on the right to buy, and red arrows for what is moving](/images/agents-that-draw/wardley-map.jpg)
 
-Wardley maps are great for thinking. [Give it a try](https://www.mapsall.com/wardley-map-editor), by hand or with [your own agent](https://www.mapsall.com/docs/agents). MapsAll is free for three maps.
+Wardley maps are great for thinking. There is a [comparison of six Wardley mapping tools](https://fieldbw.com/blog/best-wardley-mapping-tools/), MapsAll included. [Give it a try](https://www.mapsall.com/wardley-map-editor), by hand or with [your own agent](https://www.mapsall.com/docs/agents). MapsAll is free for three maps.
